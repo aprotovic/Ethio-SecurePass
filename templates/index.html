@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ethio SecurePass - A state-of-the-art password strength analyzer and cybersecurity awareness portal.">
+    <title>Ethio SecurePass | Protect Your Digital Identity</title>
+    <!-- Premium Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+    <!-- Subtle Ethiopian Green-Yellow-Red Accent Bar -->
+    <div class="brand-top-bar"></div>
+
+    <!-- Background Glow Blobs for Cyber Aesthetics -->
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="navbar">
+            <a href="#" class="brand-container" id="nav-brand">
+                <!-- Glowing Cybersecurity Shield SVG -->
+                <svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#10b981">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+                <span class="brand-text">Ethio <span>SecurePass</span></span>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li>
+                        <a class="nav-link active" data-target="section-home">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                            </svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link" data-target="section-checker">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                            Secure Workspace
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link" data-target="section-tips">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 01-2 2h0a2 2 0 01-2-2v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                            Security Hub
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link" data-target="section-login">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                            </svg>
+                            Mock Portal
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/login-mockup" target="_blank" class="nav-link" style="border: 1px dashed rgba(239, 68, 68, 0.35); color: var(--cyber-red);">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                            Demo Login Screen
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main>
+        
+        <!-- SECTION 1: Dashboard Homepage -->
+        <section id="section-home" class="app-section active">
+            <!-- Hero Container -->
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge" style="border-color: rgba(16, 185, 129, 0.4); color: var(--cyber-green);">
+                        <span class="hero-badge-dot" style="background-color: var(--cyber-green); box-shadow: 0 0 6px var(--cyber-green);"></span>
+                        🛡️ Open-Source Security Suite
+                    </div>
+                    <h1 class="hero-title">Protect Your <span>Digital Identity</span></h1>
+                    <p class="hero-subtitle">
+                        Analyze password strength against advanced dictionary algorithms, calculate brute-force resistance, and generate cryptographically secure credentials in real-time.
+                    </p>
+                    <button class="hero-cta-btn" id="btn-get-started">
+                        Access Secure Workspace
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width:20px;height:20px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="hero-graphic-container">
+                    <div class="cyber-shield-halo"></div>
+                    <div class="cyber-shield-halo-2"></div>
+                    <!-- Detailed Digital Lock Shield SVG -->
+                    <svg class="hero-shield-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 17C14.7614 17 17 14.7614 17 12C17 9.23858 14.7614 7 12 7C9.23858 7 7 9.23858 7 12C7 14.7614 9.23858 17 12 17Z" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 2"/>
+                        <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" fill="#ef4444" fill-opacity="0.2" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 11V13" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Features Cards Grid -->
+            <div class="quick-feature-grid">
+                <!-- Card 1: Strength Checker -->
+                <div class="feature-card f-checker" id="card-link-checker">
+                    <div class="feature-icon-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-card-title">
+                        Strength Analyzer
+                        <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                    </h3>
+                    <p class="feature-card-desc">Check length constraints, character sets, standard weak patterns, and estimate dictionary crack vectors instantly.</p>
+                </div>
+
+                <!-- Card 2: Password Generator -->
+                <div class="feature-card f-generator" id="card-link-generator">
+                    <div class="feature-icon-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-card-title">
+                        Entropy Generator
+                        <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                    </h3>
+                    <p class="feature-card-desc">Generate strong credentials using secure OS entropy pools. Fully customize character length, numbers, and symbols.</p>
+                </div>
+
+                <!-- Card 3: Login Mockup -->
+                <div class="feature-card f-login" id="card-link-login">
+                    <div class="feature-icon-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 009 11.57V10.5m.29-3.948a9.388 9.388 0 013.218 1.888m-.084 3.998v-.094m0 0l-.054-.09a13.917 13.917 0 00-2.336-3.49m2.39 3.584a9.42 9.42 0 00-1.89-3.219m0 0a9.39 9.39 0 00-4.062-2.336M12 1.5c4.76 0 8.72 3.4 9.6 8a13.93 13.93 0 01-1.85 4.965m-2.51 2.385A13.978 13.978 0 0112 22.5c-2.9 0-5.6-.88-7.85-2.4a13.979 13.979 0 01-3.35-3.58 13.898 13.898 0 01-1.85-4.965c.88-4.6 4.84-8 9.6-8z" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-card-title">
+                        Mock Terminal Gate
+                        <svg class="arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+                    </h3>
+                    <p class="feature-card-desc">Simulated defensive entry gate mockup. Experience direct validation logs, biometric telemetry simulations, and credential analysis.</p>
+                </div>
+            </div>
+
+            <!-- Dashboard Threat Panel -->
+            <div class="cyber-threat-dashboard">
+                <div class="threat-header">
+                    <span class="threat-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                        Simulated Local Threat Radar
+                    </span>
+                    <span class="threat-status-tag">RADAR ONLINE</span>
+                </div>
+                <div class="threat-grid">
+                    <div class="threat-news-box">
+                        <div class="threat-news-item">
+                            <div class="threat-news-left">
+                                <span class="threat-severity-badge critical"></span>
+                                <span class="threat-news-text">Brute-Force Attack Vectors detected on weak administrative configurations.</span>
+                            </div>
+                            <span class="threat-news-date">SECUREPASS-01</span>
+                        </div>
+                        <div class="threat-news-item">
+                            <div class="threat-news-left">
+                                <span class="threat-severity-badge warning"></span>
+                                <span class="threat-news-text">Common Dictionary password spraying reports increasing on standard protocols.</span>
+                            </div>
+                            <span class="threat-news-date">SECUREPASS-02</span>
+                        </div>
+                    </div>
+                    <!-- Decrypt simulation text readout -->
+                    <div class="cyber-readout">
+                        <div class="readout-line">
+                            <span class="readout-label">SUITE VERSION:</span>
+                            <span class="readout-val" style="color:var(--cyber-yellow);">v1.2.0-Stable</span>
+                        </div>
+                        <div class="readout-line">
+                            <span class="readout-label">SECURITY ENCLAVE:</span>
+                            <span class="readout-val" style="color:var(--cyber-green);">AES-256 / SHA-512</span>
+                        </div>
+                        <div class="readout-line">
+                            <span class="readout-label">THREAT RADAR:</span>
+                            <span class="readout-val">Online & Scanning</span>
+                        </div>
+                        <div class="readout-line">
+                            <span class="readout-label">DATASET PROFILE:</span>
+                            <span class="readout-val" style="color:var(--cyber-green);">10,000+ Common Patterns</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Checker & Generator Workspace -->
+        <section id="section-checker" class="app-section">
+            <div class="workspace-grid">
+                
+                <!-- COLUMN A: Password Strength Checker -->
+                <div class="cyber-card analyzer-card">
+                    <div class="card-title-container">
+                        <!-- Key SVG -->
+                        <svg class="card-title-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+                        </svg>
+                        <h2 class="card-title">Password Strength Analyzer</h2>
+                    </div>
+
+                    <!-- Input textbox -->
+                    <div class="generator-row">
+                        <label for="password-input" class="input-label">Evaluate Security Target</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="password-input" class="password-textbox" placeholder="Type or paste credentials to test strength..." autocomplete="off">
+                            <button type="button" id="toggle-password-visibility" class="toggle-password-btn" title="Toggle Visibility">
+                                <!-- Eye SVG -->
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:20px;height:20px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Progress Bar and Strength Badge -->
+                    <div class="strength-meter-container">
+                        <div class="strength-header-row">
+                            <span class="strength-label-text">Defense Rating:</span>
+                            <span id="strength-badge" class="strength-badge empty">None</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="strength-progress-fill" class="progress-bar-fill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Requirements Checklist -->
+                    <div class="checker-checklist">
+                        <!-- Req 1: Length -->
+                        <div class="checklist-item" id="chk-length">
+                            <div class="checklist-icon">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                            </div>
+                            <span class="checklist-text">Length (12+ characters)</span>
+                        </div>
+                        <!-- Req 2: Uppercase -->
+                        <div class="checklist-item" id="chk-uppercase">
+                            <div class="checklist-icon">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                            </div>
+                            <span class="checklist-text">Uppercase Letters (A-Z)</span>
+                        </div>
+                        <!-- Req 3: Lowercase -->
+                        <div class="checklist-item" id="chk-lowercase">
+                            <div class="checklist-icon">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                            </div>
+                            <span class="checklist-text">Lowercase Letters (a-z)</span>
+                        </div>
+                        <!-- Req 4: Numbers -->
+                        <div class="checklist-item" id="chk-number">
+                            <div class="checklist-icon">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                            </div>
+                            <span class="checklist-text">Numeric Digits (0-9)</span>
+                        </div>
+                        <!-- Req 5: Symbols -->
+                        <div class="checklist-item" id="chk-symbol" style="grid-column: span 2;">
+                            <div class="checklist-icon">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                            </div>
+                            <span class="checklist-text">Special Symbols (e.g. ! @ # $ % & * )</span>
+                        </div>
+                    </div>
+
+                    <!-- Crack Time & Detailed Feedback Panel -->
+                    <div class="workspace-grid" style="grid-template-columns: 1fr 1.2fr; gap:1.5rem;">
+                        <div class="info-readout-card">
+                            <span class="info-readout-label">Estimated Crack Time</span>
+                            <span id="crack-time" class="crack-time-display">Instantly</span>
+                        </div>
+                        <div class="feedback-card">
+                            <span class="feedback-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;stroke:var(--text-muted);">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M12 5.071c3.46 0 6.262 2.75 6.262 6.129 0 1.157-.325 2.247-.89 3.18l-1.331-1.401a4.341 4.341 0 00.41-1.779c0-2.42-1.99-4.38-4.451-4.38s-4.45 1.96-4.45 4.38a4.34 4.34 0 001.44 3.23l-1.31 1.38A6.223 6.223 0 015.738 11.2c0-3.379 2.802-6.13 6.262-6.13z" />
+                                </svg>
+                                Security Scan Recommendations
+                            </span>
+                            <ul id="feedback-list" class="feedback-list">
+                                <li>Enter a password to initiate evaluation scan.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMN B: Secure Password Generator -->
+                <div class="cyber-card generator-card">
+                    <div class="card-title-container">
+                        <!-- Key SVG -->
+                        <svg class="card-title-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                        </svg>
+                        <h2 class="card-title">Entropy Generator</h2>
+                    </div>
+
+                    <!-- Slider for length -->
+                    <div class="generator-row">
+                        <div class="slider-header">
+                            <span class="input-label">Key Character Length</span>
+                            <span id="gen-length-val" class="slider-val-box">16</span>
+                        </div>
+                        <input type="range" id="gen-length" min="8" max="32" value="16" class="cyber-slider">
+                    </div>
+
+                    <!-- Checkboxes for characters options -->
+                    <div class="generator-checkbox-list">
+                        <!-- Uppercase -->
+                        <label class="gen-checkbox-label">
+                            <input type="checkbox" id="gen-uppercase" checked>
+                            <span class="gen-custom-checkbox">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                            </span>
+                            Include Uppercase Letters (A-Z)
+                        </label>
+                        <!-- Lowercase -->
+                        <label class="gen-checkbox-label">
+                            <input type="checkbox" id="gen-lowercase" checked>
+                            <span class="gen-custom-checkbox">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                            </span>
+                            Include Lowercase Letters (a-z)
+                        </label>
+                        <!-- Numbers -->
+                        <label class="gen-checkbox-label">
+                            <input type="checkbox" id="gen-numbers" checked>
+                            <span class="gen-custom-checkbox">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                            </span>
+                            Include Numeric Digits (0-9)
+                        </label>
+                        <!-- Symbols -->
+                        <label class="gen-checkbox-label">
+                            <input type="checkbox" id="gen-symbols" checked>
+                            <span class="gen-custom-checkbox">
+                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                            </span>
+                            Include Special Symbols (@, #, $)
+                        </label>
+                    </div>
+
+                    <button id="btn-generate" class="cyber-button btn-yellow">
+                        <!-- Lock SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="width:16px;height:16px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                        </svg>
+                        Compile Security Key
+                    </button>
+
+                    <!-- Outputs Display Panel -->
+                    <div class="generated-output-panel">
+                        <div class="generated-text-container">
+                            <div class="generated-label">Output Secure Payload</div>
+                            <div id="generated-password" class="generated-password-display">••••••••••••••••</div>
+                        </div>
+                        <div class="output-action-buttons">
+                            <!-- Copy icon button -->
+                            <button id="btn-copy-generated" class="action-btn" title="Copy to Clipboard">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                                </svg>
+                            </button>
+                            <!-- Use inside Checker icon button -->
+                            <button id="btn-use-generated" class="action-btn" title="Send to Analyzer">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: Cybersecurity Tips -->
+        <section id="section-tips" class="app-section">
+            <div class="tips-section-header">
+                <h2 class="tips-section-title">Core <span>Security Standards</span></h2>
+                <p class="tips-section-desc">Practical frameworks and guidelines to protect your credentials, thwart phishing, and build robust authentication walls.</p>
+            </div>
+
+            <!-- Security Grid Cards -->
+            <div class="tips-grid">
+                <!-- Tip 1: Strong Passwords -->
+                <div class="tip-card t-strength">
+                    <div class="tip-icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M12 5.071c3.46 0 6.262 2.75 6.262 6.129 0 1.157-.325 2.247-.89 3.18l-1.331-1.401a4.341 4.341 0 00.41-1.779c0-2.42-1.99-4.38-4.451-4.38s-4.45 1.96-4.45 4.38a4.34 4.34 0 001.44 3.23l-1.31 1.38A6.223 6.223 0 015.738 11.2c0-3.379 2.802-6.13 6.262-6.13z" />
+                        </svg>
+                    </div>
+                    <h3 class="tip-title">Create Strong Passphrases</h3>
+                    <p class="tip-desc">Instead of complex, short passwords that are hard to remember, use long passphrases combining 4+ random words. Entropy scales exponentially with length!</p>
+                    <ul class="tip-learn-more-list">
+                        <li>Recommended length: 12-16+ characters.</li>
+                        <li>Include random characters and numerals.</li>
+                        <li>Avoid family names, birthdays or dictionary terms.</li>
+                    </ul>
+                </div>
+
+                <!-- Tip 2: No Reuse -->
+                <div class="tip-card t-reuse">
+                    <div class="tip-icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z" />
+                        </svg>
+                    </div>
+                    <h3 class="tip-title">Never Reuse Credentials</h3>
+                    <p class="tip-desc">Using the same password across multiple sites is highly dangerous. If one minor forum is breached, hackers will automatically spray your credentials across banking and email systems.</p>
+                    <ul class="tip-learn-more-list">
+                        <li>Deploy a dedicated local or cloud Password Manager.</li>
+                        <li>Assign a completely distinct password for every login.</li>
+                        <li>Regularly audit accounts for credential leakage.</li>
+                    </ul>
+                </div>
+
+                <!-- Tip 3: Phishing and MFA -->
+                <div class="tip-card t-phishing">
+                    <div class="tip-icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    </div>
+                    <h3 class="tip-title">Identify Phishing & Enable 2FA</h3>
+                    <p class="tip-desc">Phishing is the #1 security compromise vector. Attackers build visual replicas of portals to steal passwords. Combined with 2FA, your identity remains secure even if they compromise credentials.</p>
+                    <ul class="tip-learn-more-list">
+                        <li>Always examine browser address URL bars before signing in.</li>
+                        <li>Implement Multi-Factor Authentication (MFA) everywhere.</li>
+                        <li>Do not download suspicious attachments from emails.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Simple Login Mockup (Inline Version) -->
+        <section id="section-login" class="app-section">
+            <div class="login-mockup-wrapper">
+                <div class="login-mockup-card">
+                    <!-- Tech effects -->
+                    <div class="login-scanline"></div>
+                    
+                    <div class="login-badge-secure">
+                        <span class="login-badge-dot"></span>
+                        SECURE ENTRY PORTAL
+                    </div>
+
+                    <div class="login-card-header">
+                        <h2 class="login-card-title">Access Authorized</h2>
+                        <span class="login-card-subtitle">RESTRICTED PERSONNEL AREA</span>
+                    </div>
+
+                    <form onsubmit="return false;">
+                        <!-- Username -->
+                        <div class="login-form-group">
+                            <label for="login-username" class="input-label" style="font-size:0.75rem;">Identity Vector (Email/User)</label>
+                            <input type="text" id="login-username" class="login-textbox" placeholder="Enter username..." autocomplete="off">
+                        </div>
+
+                        <!-- Password -->
+                        <div class="login-form-group">
+                            <label for="login-password" class="input-label" style="font-size:0.75rem;">Cipher Key (Password)</label>
+                            <input type="password" id="login-password" class="login-textbox" placeholder="••••••••" autocomplete="off">
+                        </div>
+
+                        <div class="login-form-options">
+                            <label class="login-checkbox-label">
+                                <input type="checkbox" id="login-remember">
+                                Maintain Enclave Session
+                            </label>
+                            <a href="#" class="login-forgot-link" onclick="alert('Access Token Reset requires physical administrator key standard.'); return false;">Reset Key?</a>
+                        </div>
+
+                        <button type="submit" id="btn-login-submit" class="cyber-button btn-red">
+                            AUTHENTICATE
+                        </button>
+                    </form>
+
+                    <!-- simulated logger terminal -->
+                    <div class="login-mock-simulation-alert">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <div class="sim-alert-text">
+                            <strong>Interactive Simulation:</strong> Entering a weak password like "123456" will trigger an automatic security lock! Try different values to check response.
+                        </div>
+                    </div>
+
+                    <div id="login-status-readout" class="cyber-readout" style="margin-top: 1.25rem; height: 100px; max-height: 100px; overflow-y: auto;">
+                        <div class="readout-line">
+                            <span class="readout-label">[STANDBY] $</span>
+                            <span class="readout-val">Awaiting entry credentials...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Glowing toast notification container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Footer Area -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-badge"></div>
+            <p class="footer-text">
+                &copy; 2026 Ethio SecurePass Security Suite. All rights reserved.
+            </p>
+            <p class="footer-credit">
+                Developed as a free, open-source utility to help people audit and secure their digital credentials.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Main JS Controller -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

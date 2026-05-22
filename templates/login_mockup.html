@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ethio SecurePass Mock Gateway - Standalone restricted entry cybersecurity portal.">
+    <title>Ethio SecurePass | Restricted Access Gateway</title>
+    <!-- CSS style customized directly for standalone full-screen terminal appearance -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-dark: #05070c;
+            --bg-card: rgba(8, 14, 26, 0.85);
+            --cyber-red: #ef4444;
+            --cyber-green: #10b981;
+            --cyber-yellow: #f59e0b;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #4b5563;
+            --border-color: rgba(239, 68, 68, 0.2);
+            --red-glow: rgba(239, 68, 68, 0.15);
+            --green-glow: rgba(16, 185, 129, 0.15);
+            --ethio-gradient: linear-gradient(90deg, var(--cyber-green) 0%, var(--cyber-yellow) 50%, var(--cyber-red) 100%);
+            --font-sans: 'Outfit', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Matrix/Binary Canvas Background */
+        #matrix-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.18;
+        }
+
+        /* Scanline cyber effects */
+        .cyber-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(18, 30, 56, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(18, 30, 56, 0.15) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.3) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* Visual frame border glow */
+        .secure-frame {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            pointer-events: none;
+            z-index: 4;
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+        }
+
+        .frame-corner {
+            width: 20px;
+            height: 20px;
+            position: absolute;
+        }
+
+        .corner-tl { top: -1px; left: -1px; border-top: 3px solid var(--cyber-red); border-left: 3px solid var(--cyber-red); }
+        .corner-tr { top: -1px; right: -1px; border-top: 3px solid var(--cyber-red); border-right: 3px solid var(--cyber-red); }
+        .corner-bl { bottom: -1px; left: -1px; border-bottom: 3px solid var(--cyber-red); border-left: 3px solid var(--cyber-red); }
+        .corner-br { bottom: -1px; right: -1px; border-bottom: 3px solid var(--cyber-red); border-right: 3px solid var(--cyber-red); }
+
+        /* Login Container Card */
+        .gateway-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 460px;
+            padding: 3rem 2.5rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px var(--red-glow);
+            z-index: 10;
+            position: relative;
+            animation: card-appear 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .gateway-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--ethio-gradient);
+        }
+
+        .badge-threat-level {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--cyber-red);
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            padding: 0.4rem 0.85rem;
+            border-radius: 4px;
+            margin: 0 auto 2rem auto;
+            width: fit-content;
+            font-weight: 700;
+            letter-spacing: 1px;
+            animation: pulse-border 2s infinite ease-in-out;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--cyber-red);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--cyber-red);
+            animation: pulse-dot 1.2s infinite;
+        }
+
+        .header-block {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .portal-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.4rem;
+            background: linear-gradient(135deg, #ffffff 40%, var(--cyber-red) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .portal-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            letter-spacing: 1px;
+        }
+
+        /* Biometric scanning visual mockup */
+        .bio-scanner-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .scanner-ring {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid rgba(239, 68, 68, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .scanner-ring::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: var(--cyber-red);
+            border-bottom-color: var(--cyber-red);
+            animation: spin 3s linear infinite;
+        }
+
+        .scanner-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--cyber-red);
+            box-shadow: 0 0 10px var(--cyber-red);
+            top: 50%;
+            left: 0;
+            animation: scan-vertical 2s infinite ease-in-out;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .scanner-icon {
+            width: 42px;
+            height: 42px;
+            stroke: var(--cyber-red);
+            filter: drop-shadow(0 0 4px var(--cyber-red));
+            animation: pulse-icon 2s infinite ease-in-out;
+        }
+
+        /* Inputs and Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .label-text {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .textbox {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.9rem 1.15rem;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .textbox:focus {
+            outline: none;
+            border-color: var(--cyber-red);
+            box-shadow: 0 0 15px var(--red-glow);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* Dynamic strength validation label */
+        .pw-security-tip {
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            margin-top: 0.5rem;
+            display: none;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        .pw-security-tip.weak { color: var(--cyber-red); display: block; }
+        .pw-security-tip.medium { color: var(--cyber-yellow); display: block; }
+        .pw-security-tip.strong { color: var(--cyber-green); display: block; }
+
+        .btn-submit {
+            width: 100%;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 0.95rem;
+            border-radius: 8px;
+            background: var(--cyber-red);
+            color: var(--text-primary);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--red-glow);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:disabled {
+            background: var(--text-muted);
+            color: var(--text-secondary);
+            cursor: not-allowed;
+            box-shadow: none;
+            filter: none;
+            transform: none;
+        }
+
+        .terminal-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--cyber-green);
+            height: 120px;
+            max-height: 120px;
+            overflow-y: auto;
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .terminal-box::-webkit-scrollbar {
+            width: 4px;
+        }
+        .terminal-box::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.06);
+            border-radius: 2px;
+        }
+
+        .term-line {
+            display: flex;
+            justify-content: space-between;
+            line-height: 1.4;
+        }
+
+        .term-prompt { color: var(--text-muted); }
+        .term-val { color: var(--text-primary); }
+
+        .back-nav-container {
+            margin-top: 1.75rem;
+            text-align: center;
+        }
+
+        .back-link {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            color: var(--cyber-yellow);
+        }
+
+        .back-link svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .back-link:hover svg {
+            transform: translateX(-3px);
+        }
+
+        /* Toast Popup Alerts */
+        .toast-holder {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+        }
+
+        .toast-message {
+            background: rgba(10, 16, 30, 0.95);
+            border: 1px solid var(--cyber-red);
+            border-radius: 8px;
+            padding: 0.8rem 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            display: none;
+            animation: slideUp 0.3s ease forwards;
+        }
+
+        /* Keyframes */
+        @keyframes card-appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes scan-vertical {
+            0%, 100% { top: 0%; }
+            50% { top: 100%; }
+        }
+
+        @keyframes pulse-icon {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.06); opacity: 1; stroke: #ff4d4d; filter: drop-shadow(0 0 8px #ff4d4d); }
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(239, 68, 68, 0.25); box-shadow: none; }
+            50% { border-color: rgba(239, 68, 68, 0.5); box-shadow: 0 0 10px rgba(239, 68, 68, 0.1); }
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.5; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translate(-50%, 20px); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Canvas Backdrop -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <div class="cyber-grid"></div>
+    <div class="scanlines"></div>
+
+    <!-- HUD Frame Corners -->
+    <div class="secure-frame">
+        <div class="frame-corner corner-tl"></div>
+        <div class="frame-corner corner-tr"></div>
+        <div class="frame-corner corner-bl"></div>
+        <div class="frame-corner corner-br"></div>
+    </div>
+
+    <!-- Main restricted card -->
+    <div class="gateway-card">
+        <div class="badge-threat-level">
+            <span class="badge-dot"></span>
+            RESTRICTED ENCLAVE LEVEL 3
+        </div>
+
+        <div class="header-block">
+            <h1 class="portal-title">Authorized Personnel Only</h1>
+            <p class="portal-subtitle">IDENTITY CREDENTIALS TERMINAL</p>
+        </div>
+
+        <!-- Biometric Simulator -->
+        <div class="bio-scanner-box">
+            <div class="scanner-ring">
+                <div class="scanner-line"></div>
+                <!-- Fingerprint SVG icon -->
+                <svg class="scanner-icon" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7.864 4.243A7.5 7.5 0 0119.5 10.5c0 2.92-.556 5.709-1.568 8.268M5.742 6.364A7.465 7.465 0 004.5 10.5a7.464 7.464 0 01-1.15 3.993m1.989 3.559A11.209 11.209 0 008.25 10.5a3.75 3.75 0 117.5 0c0 .527-.021 1.049-.064 1.565M12 10.5a14.94 14.94 0 01-3.6 9.75m6.633-9.44a18.85 18.85 0 00-2.28 11.69" />
+                </svg>
+            </div>
+        </div>
+
+        <form id="gateway-form" onsubmit="return false;">
+            <!-- Username/ID -->
+            <div class="form-group">
+                <label for="gate-user" class="label-text">Personnel Identifier</label>
+                <input type="text" id="gate-user" class="textbox" placeholder="e.g. admin-officer-99" required autocomplete="off">
+            </div>
+
+            <!-- Password/Key -->
+            <div class="form-group">
+                <label for="gate-pass" class="label-text">Authentication Key</label>
+                <input type="password" id="gate-pass" class="textbox" placeholder="••••••••" required autocomplete="off">
+                <!-- Dynamic security levels -->
+                <div id="pw-tip" class="pw-security-tip">Strength Rating: weak</div>
+            </div>
+
+            <button type="submit" id="btn-authenticate" class="btn-submit">
+                AUTHENTICATE SYSTEM ENTRY
+            </button>
+        </form>
+
+        <!-- Simulated logs terminal -->
+        <div id="gate-terminal" class="terminal-box">
+            <div class="term-line">
+                <span class="term-prompt">[SECURE-INIT] $</span>
+                <span class="term-val">Ready for user verification scan...</span>
+            </div>
+        </div>
+
+        <!-- Navigation gateway back to dashboard -->
+        <div class="back-nav-container">
+            <a href="/" class="back-link">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                </svg>
+                Return to Security Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Alert Dialog -->
+    <div class="toast-holder">
+        <div id="alert-toast" class="toast-message"></div>
+    </div>
+
+    <!-- JS Logic inside Mockup Screen -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // -------------------------------------------------------------
+            // High Performance Matrix-Rain Backdrop Canvas
+            // -------------------------------------------------------------
+            const canvas = document.getElementById('matrix-canvas');
+            const ctx = canvas.getContext('2d');
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Matrix characters: Binary numbers (0 and 1) fit cybersecurity beautifully
+            const binChars = '01'.split('');
+            const fontSize = 14;
+            let columns = canvas.width / fontSize;
+            let drops = Array(Math.floor(columns)).fill(1);
+
+            function drawMatrix() {
+                ctx.fillStyle = 'rgba(5, 7, 12, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#ef4444'; // Cyber Red themed matrix lines
+                ctx.font = fontSize + 'px monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = binChars[Math.floor(Math.random() * binChars.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+            setInterval(drawMatrix, 40);
+
+            // -------------------------------------------------------------
+            // Real-time strength analyzer inside credentials field
+            // -------------------------------------------------------------
+            const gatePass = document.getElementById('gate-pass');
+            const pwTip = document.getElementById('pw-tip');
+
+            gatePass.addEventListener('input', (e) => {
+                const val = e.target.value;
+                if (!val) {
+                    pwTip.style.display = 'none';
+                    pwTip.className = 'pw-security-tip';
+                    return;
+                }
+
+                // Client-side quick score
+                const lenCheck = val.length >= 12;
+                const upperCheck = /[A-Z]/.test(val);
+                const lowerCheck = /[a-z]/.test(val);
+                const numCheck = /[0-9]/.test(val);
+                const symCheck = /[^A-Za-z0-9]/.test(val);
+
+                const score = [lenCheck, upperCheck, lowerCheck, numCheck, symCheck].filter(Boolean).length;
+
+                pwTip.style.display = 'block';
+                if (score <= 2 || val.length < 8) {
+                    pwTip.textContent = 'Strength Rating: WEAK (HIGH BRUTE-FORCE VULNERABILITY)';
+                    pwTip.className = 'pw-security-tip weak';
+                } else if (score <= 4) {
+                    pwTip.textContent = 'Strength Rating: MEDIUM (RECOMMEND SYMBOLS & LENGTH)';
+                    pwTip.className = 'pw-security-tip medium';
+                } else {
+                    pwTip.textContent = 'Strength Rating: STRONG (EXCELLENT CRACK RESISTANCE)';
+                    pwTip.className = 'pw-security-tip strong';
+                }
+            });
+
+            // -------------------------------------------------------------
+            // Entry authentication simulation logs
+            // -------------------------------------------------------------
+            const gateUser = document.getElementById('gate-user');
+            const submitBtn = document.getElementById('btn-authenticate');
+            const terminal = document.getElementById('gate-terminal');
+            const toast = document.getElementById('alert-toast');
+
+            function showToast(msg, isSuccess = false) {
+                toast.textContent = msg;
+                toast.style.borderColor = isSuccess ? 'var(--cyber-green)' : 'var(--cyber-red)';
+                toast.style.boxShadow = isSuccess ? '0 4px 15px var(--green-glow)' : '0 4px 15px var(--red-glow)';
+                toast.style.display = 'block';
+
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 4000);
+            }
+
+            function logTerminal(text, status = 'info') {
+                const now = new Date();
+                const timeStr = now.toTimeString().split(' ')[0];
+                const line = document.createElement('div');
+                line.className = 'term-line';
+                
+                let valColor = 'var(--text-primary)';
+                if (status === 'error') valColor = 'var(--cyber-red)';
+                else if (status === 'success') valColor = 'var(--cyber-green)';
+                else if (status === 'warning') valColor = 'var(--cyber-yellow)';
+
+                line.innerHTML = `
+                    <span class="term-prompt">[${timeStr}] $</span>
+                    <span class="term-val" style="color:${valColor}">${text}</span>
+                `;
+                
+                terminal.appendChild(line);
+                terminal.scrollTop = terminal.scrollHeight;
+            }
+
+            submitBtn.addEventListener('click', () => {
+                const userVal = gateUser.value.trim();
+                const passVal = gatePass.value;
+
+                if (!userVal || !passVal) {
+                    logTerminal("AUTHENTICATOR FAILED: IDENTIFICATION VECTOR MISSING", "error");
+                    showToast("System Error: ID & Authentication code required.");
+                    return;
+                }
+
+                // Disable form elements during process
+                submitBtn.disabled = true;
+                gateUser.disabled = true;
+                gatePass.disabled = true;
+
+                logTerminal(`ENCRYPTED SCAN INITIATED FOR ID: [${userVal.toUpperCase()}]`, 'warning');
+                
+                setTimeout(() => {
+                    logTerminal("DECRYPTING CREDENTIAL SIGNATURE VECTOR...", "info");
+                    
+                    setTimeout(() => {
+                        // Check password safety
+                        const isWeak = passVal.length < 8 || passVal.toLowerCase() === 'password' || passVal.toLowerCase() === '123456';
+                        
+                        if (isWeak) {
+                            logTerminal("DECRYPTION ERROR: INSUFFICIENT KEY STRENGTH VULNERABILITY DETECTED!", "error");
+                            setTimeout(() => {
+                                logTerminal("ACCESS DENIED: SECUREPASS CORE PROTOCOL ACTIVE - SHUTTING DOWN ATTEMPT", "error");
+                                showToast("Access Denied: The password is weak and vulnerable to brute-force sprays!");
+                                resetGateway();
+                            }, 1000);
+                        } else {
+                            logTerminal("SHA-256 INTEGRITY MATRIX MATCHED SUCCESSFULLY.", "success");
+                            setTimeout(() => {
+                                logTerminal("DECRYPT MATRIX NOMINAL. WELCOME, AUTHORIZED AGENT.", "success");
+                                showToast("Access Granted: Welcome to the Secure Entry Enclave!", true);
+                                resetGateway();
+                            }, 1200);
+                        }
+                    }, 1200);
+                }, 1000);
+            });
+
+            function resetGateway() {
+                submitBtn.disabled = false;
+                gateUser.disabled = false;
+                gatePass.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
