@@ -1,6 +1,6 @@
 # Ethio SecurePass 🛡️
 
-Ethio SecurePass is a premium, open‑source, cybersecurity‑themed single‑page web app. It provides a **real‑time Password Strength Checker**, a **cryptographic password generator**, concise **cyber‑hygiene tips**, and an **interactive Matrix‑style mock terminal** to help users audit and strengthen their digital credentials.
+Ethio SecurePass is a web app that lets you check how strong your password is, generate a secure one, and learn basic tips to stay safe online. Built with Flask and vanilla JS.
 
 ---
 
@@ -38,5 +38,3 @@ Ethio SecurePass is a premium, open‑source, cybersecurity‑themed single‑pa
 
 ---
 
-## 📜 License
-MIT License – see the `LICENSE` file.

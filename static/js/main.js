@@ -1,13 +1,7 @@
-/**
- * Ethio SecurePass - Frontend Controller
- * Handles SPA navigation, real-time backend API requests,
- * secure password generator controls, and cyber-themed interactive mockups.
- */
+// main.js - handles navigation, password checker, generator, and mock login
 
 document.addEventListener('DOMContentLoaded', () => {
-    // -------------------------------------------------------------
-    // SPA Navigation Management
-    // -------------------------------------------------------------
+    // --- Navigation ---
     const navLinks = document.querySelectorAll('.nav-link');
     const sections = document.querySelectorAll('.app-section');
     const getStartedBtn = document.getElementById('btn-get-started');
@@ -16,17 +10,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const quickLoginBtn = document.getElementById('card-link-login');
 
     function switchSection(targetId) {
-        // Remove active class from all links and sections
+        // remove active from all
         navLinks.forEach(link => link.classList.remove('active'));
         sections.forEach(sec => sec.classList.remove('active'));
 
-        // Activate corresponding navigation link
+        // set active link
         const targetLink = document.querySelector(`.nav-link[data-target="${targetId}"]`);
         if (targetLink) {
             targetLink.classList.add('active');
         }
 
-        // Activate corresponding section
+        // show the target section
         const targetSection = document.getElementById(targetId);
         if (targetSection) {
             targetSection.classList.add('active');
@@ -34,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Attach click events to nav links
+    // nav link clicks
     navLinks.forEach(link => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
@@ -43,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Dashboard CTA button clicks
+    // dashboard button shortcuts
     if (getStartedBtn) {
         getStartedBtn.addEventListener('click', () => switchSection('section-checker'));
     }
@@ -57,9 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
         quickLoginBtn.addEventListener('click', () => switchSection('section-login'));
     }
 
-    // -------------------------------------------------------------
-    // Toast Notification System
-    // -------------------------------------------------------------
+    // --- Toasts ---
     const toastContainer = document.getElementById('toast-container');
 
     function showToast(message, type = 'success', duration = 3000) {
@@ -68,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const toast = document.createElement('div');
         toast.className = `toast ${type === 'error' ? 'toast-error' : type === 'warning' ? 'toast-warning' : ''}`;
         
-        // Define appropriate icon based on toast type
+        // pick icon based on type
         let iconSvg = '';
         if (type === 'success') {
             iconSvg = `<svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px;stroke:var(--cyber-green)"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
@@ -85,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         toastContainer.appendChild(toast);
 
-        // Slide out and remove toast
+        // auto-dismiss
         setTimeout(() => {
             toast.style.animation = 'fadeIn 0.3s ease reverse forwards';
             setTimeout(() => {
@@ -94,9 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, duration);
     }
 
-    // -------------------------------------------------------------
-    // Password Strength Checker
-    // -------------------------------------------------------------
+    // --- Password Checker ---
     const passwordInput = document.getElementById('password-input');
     const togglePasswordVisibility = document.getElementById('toggle-password-visibility');
     
@@ -105,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const crackTimeDisplay = document.getElementById('crack-time');
     const feedbackList = document.getElementById('feedback-list');
 
-    // Checklist Elements
+    // checklist items
     const chkLength = document.getElementById('chk-length');
     const chkUppercase = document.getElementById('chk-uppercase');
     const chkLowercase = document.getElementById('chk-lowercase');
@@ -114,13 +104,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let debounceTimeout = null;
 
-    // Toggle password visibility (eye / eye-off SVG representation)
+    // toggle show/hide password
     if (togglePasswordVisibility && passwordInput) {
         togglePasswordVisibility.addEventListener('click', () => {
             const isPassword = passwordInput.getAttribute('type') === 'password';
             passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
             
-            // Toggle eye icon inside the button
+            // swap the eye icon
             if (isPassword) {
                 togglePasswordVisibility.innerHTML = `
                     <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:20px;height:20px;">
@@ -138,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Call backend API to inspect password strength
+    // call the backend to check password
     async function checkPasswordStrength(password) {
         if (!password) {
             resetStrengthUI();
@@ -159,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
             updateStrengthUI(result);
         } catch (error) {
             console.error('Password checking failed:', error);
-            // Quick offline backup heuristic check if API fails
+            // fallback if API is down
             runOfflineCheckFallback(password);
         }
     }
@@ -172,46 +162,46 @@ document.addEventListener('DOMContentLoaded', () => {
         crackTimeDisplay.className = 'crack-time-display';
         crackTimeDisplay.textContent = 'Instantly';
         feedbackList.className = 'feedback-list';
-        feedbackList.innerHTML = '<li>Enter a password to initiate evaluation scan.</li>';
+        feedbackList.innerHTML = '<li>Enter a password to start.</li>';
 
-        // Uncheck all checklists
+        // reset checklists
         [chkLength, chkUppercase, chkLowercase, chkNumber, chkSymbol].forEach(item => {
             if (item) item.classList.remove('checked');
         });
         
-        // Remove input textbox specific classes
+        // reset input styling
         passwordInput.classList.remove('weak-focus', 'medium-focus', 'strong-focus');
     }
 
     function updateStrengthUI(result) {
         const { strength, score, feedback, checks, crack_time } = result;
 
-        // Update Strength Badge
+        // update badge
         strengthBadge.textContent = strength;
         strengthBadge.className = `strength-badge ${strength.toLowerCase()}`;
 
-        // Update Progress Bar
+        // update progress bar
         strengthProgressFill.className = `progress-bar-fill ${strength.toLowerCase()}`;
-        // Map 0-5 score to percentages
+        // map score to width %
         const percentageMap = { 0: 5, 1: 20, 2: 40, 3: 65, 4: 85, 5: 100 };
         strengthProgressFill.style.width = `${percentageMap[score] || 0}%`;
 
-        // Update input textbox borders for direct aesthetic response
+        // color the input border
         passwordInput.classList.remove('weak-focus', 'medium-focus', 'strong-focus');
         passwordInput.classList.add(`${strength.toLowerCase()}-focus`);
 
-        // Update Checklist Checkmarks
+        // update checklist
         updateChecklistItem(chkLength, checks.length);
         updateChecklistItem(chkUppercase, checks.uppercase);
         updateChecklistItem(chkLowercase, checks.lowercase);
         updateChecklistItem(chkNumber, checks.number);
         updateChecklistItem(chkSymbol, checks.symbol);
 
-        // Update Brute force display
+        // crack time
         crackTimeDisplay.textContent = crack_time;
         crackTimeDisplay.className = `crack-time-display ${strength.toLowerCase()}`;
 
-        // Update Feedback List
+        // feedback list
         feedbackList.innerHTML = '';
         if (strength === 'Strong' && feedback.length === 1 && feedback[0].includes('Excellent')) {
             feedbackList.className = 'feedback-list excellent';
@@ -235,7 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Offline heuristic backup check in case server goes down
+    // offline fallback if server is down
     function runOfflineCheckFallback(password) {
         const lenCheck = password.length >= 12;
         const upperCheck = /[A-Z]/.test(password);
@@ -263,12 +253,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Event listener for password checking input with debouncing
+    // listen for typing with debounce
     if (passwordInput) {
         passwordInput.addEventListener('input', (e) => {
             const val = e.target.value;
             
-            // Instant graphical response for clean UX
+            // clear UI if empty
             if (!val) {
                 resetStrengthUI();
                 return;
@@ -277,14 +267,12 @@ document.addEventListener('DOMContentLoaded', () => {
             clearTimeout(debounceTimeout);
             debounceTimeout = setTimeout(() => {
                 checkPasswordStrength(val);
-            }, 150); // Fast responsive 150ms debounce
+            }, 150);
         });
     }
 
 
-    // -------------------------------------------------------------
-    // Secure Password Generator
-    // -------------------------------------------------------------
+    // --- Password Generator ---
     const genLengthSlider = document.getElementById('gen-length');
     const genLengthVal = document.getElementById('gen-length-val');
     const genUppercase = document.getElementById('gen-uppercase');
@@ -296,14 +284,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnCopyGenerated = document.getElementById('btn-copy-generated');
     const btnUseGenerated = document.getElementById('btn-use-generated');
 
-    // Update range numeric text label dynamically
+    // update length label on slider change
     if (genLengthSlider && genLengthVal) {
         genLengthSlider.addEventListener('input', (e) => {
             genLengthVal.textContent = e.target.value;
         });
     }
 
-    // Trigger backend password generator
+    // fetch generated password from backend
     async function fetchGeneratedPassword() {
         const length = genLengthSlider.value;
         const upper = genUppercase.checked;
@@ -330,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error("Failed to generate password:", error);
             showToast("Failed to generate password. Using offline backup generation.", "warning");
             
-            // Fallback offline generation in case backend is offline
+            // fallback offline generation
             const offlinePass = generateOfflineBackup(length, upper, lower, numbers, symbols);
             if (generatedDisplay) generatedDisplay.textContent = offlinePass;
         }
@@ -352,12 +340,12 @@ document.addEventListener('DOMContentLoaded', () => {
         return result;
     }
 
-    // Bind generation buttons
+    // generate button
     if (btnGenerate) {
         btnGenerate.addEventListener('click', fetchGeneratedPassword);
     }
 
-    // Copy Generated Password action
+    // copy button
     if (btnCopyGenerated) {
         btnCopyGenerated.addEventListener('click', () => {
             const textToCopy = generatedDisplay.textContent;
@@ -377,7 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Automatically check generated password in the checker
+    // send generated password to checker
     if (btnUseGenerated) {
         btnUseGenerated.addEventListener('click', () => {
             const generatedPass = generatedDisplay.textContent;
@@ -386,10 +374,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Transfer to checker inputs
+            // put it in the checker input
             if (passwordInput) {
                 passwordInput.value = generatedPass;
-                // Force evaluation
+                // run the check
                 checkPasswordStrength(generatedPass);
                 showToast("Transferred to Strength Checker for analysis!", "success");
             }
@@ -397,9 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // -------------------------------------------------------------
-    // Mock Login Page Page Interaction Simulation
-    // -------------------------------------------------------------
+    // --- Mock Login ---
     const loginUser = document.getElementById('login-username');
     const loginPass = document.getElementById('login-password');
     const loginBtn = document.getElementById('btn-login-submit');
@@ -418,7 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Initiate simulated hacker decryption sequence
+            // run simulated login sequence
             writeToTerminal("INITIATING AUTHENTICATION SCAN...");
             loginBtn.disabled = true;
             if (loginBtn) loginBtn.textContent = "DECRYPTING...";
@@ -427,7 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 writeToTerminal(`USER VERIFIED: [${username.toUpperCase()}]`);
                 
                 setTimeout(() => {
-                    // Check password safety live during mock authentication
+                    // check if password is weak
                     const isCommonWeak = password.toLowerCase() === 'password' || password.toLowerCase() === '123456' || password.length < 8;
                     
                     if (isCommonWeak) {
@@ -465,7 +451,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
         
         terminalReadout.appendChild(line);
-        // Autoscroll terminal
+        // auto-scroll
         terminalReadout.scrollTop = terminalReadout.scrollHeight;
     }
 });
